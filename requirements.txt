@@ -1,0 +1,4 @@
+streamlit
+[200~pandas
+plotly
+numpy

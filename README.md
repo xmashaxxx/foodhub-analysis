@@ -6,7 +6,7 @@ performance, delivery timing, and actionable business recommendations.
 
 ## Live Demo
 
-[▶ Open Interactive Dashboard](YOUR_STREAMLIT_URL_HERE)
+[▶ Open Interactive Dashboard]https://foodapp-analysis-tdwqeyrkhn4tckzdmkrzmw.streamlit.app
 
 ## Business Problem
 

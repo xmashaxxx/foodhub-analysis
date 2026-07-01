@@ -33,16 +33,19 @@ def apply_filters(df, day_filter, cuisines, cost_range):
 st.sidebar.title("🍔 FoodHub")
 uploaded = st.sidebar.file_uploader("Upload foodhub_order.csv", type="csv")
 
-if uploaded is None:
-    st.title("FoodHub Order Analysis Dashboard")
-    st.info(
-        "**To get started:** upload `foodhub_order.csv` using the sidebar.\n\n"
-        "The dataset is coursework property and is not included in this repository. "
-        "See `data/README.md` for the expected column structure."
-    )
-    st.stop()
+uploaded = st.sidebar.file_uploader("Upload your own CSV (optional)", type="csv")
 
-df_raw = load_data(uploaded)
+if uploaded is not None:
+    df_raw = load_data(uploaded)
+else:
+    import os
+    default_path = os.path.join(os.path.dirname(__file__), "foodhub_order.csv")
+    if os.path.exists(default_path):
+        df_raw = load_data(default_path)
+    else:
+        st.title("FoodHub Order Analysis Dashboard")
+        st.info("Upload `foodhub_order.csv` using the sidebar to explore the data.")
+        st.stop()
 
 st.sidebar.markdown("---")
 st.sidebar.subheader("Filters")
